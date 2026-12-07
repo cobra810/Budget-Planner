@@ -26,8 +26,9 @@ server. Data stays in the browser (localStorage).
 4. [How to use](#4-how-to-use)
 5. [Features](#5-features)
 6. [Accessibility](#6-accessibility)
-7. [Credits](#7-credits)
-8. [Deployment](#8-deployment)
+7. [AI-Assisted Development](#7-ai-assisted-development)
+8. [Credits](#8-credits)
+9. [Deployment](#9-deployment)
 
 ---
 
@@ -269,6 +270,12 @@ Link: https://jigsaw.w3.org/css-validator/validator?uri=https://cobra810.github.
 
 Result: **0 errors, 0 warnings**.
 
+### JavaScript validation (JSHint)
+
+Run with `npx jshint assets/js/script.js` (config in `.jshintrc`).
+
+Result: **0 errors, 0 warnings** — no significant issues.
+
 ![Validation summary](docs/screenshots/validation.png)
 
 ### Lighthouse (Google)
@@ -357,7 +364,48 @@ No external libraries, so it loads fast.
 
 ---
 
-## 7. Credits
+## 7. AI-Assisted Development
+
+AI tools were used as an assistant, with all work reviewed, tested and directed
+by me.
+
+### 7.1 AI in code creation
+
+AI helped scaffold the first version of the structure: the three-column layout,
+the form markup, and the first working maths for totals and balance. The key
+decision was to keep **one engine** that runs for every category, instead of
+writing a separate tool for each. That idea came from the review of the plan and
+kept the code small. Everything the AI produced was rewritten and checked by me.
+
+### 7.2 AI in debugging
+
+AI helped find and fix real bugs:
+- The **category data mixed between Personal, Business and Investments**. AI
+  helped restructure the stored data so each category keeps its own lists.
+- The **order of the lists on a small screen**. AI helped add folding bars so
+  the page stays tidy with many entries.
+- **Repeated entries were counted twice** when a category had details. AI helped
+  make details replace the category amount, so nothing is counted twice.
+
+### 7.3 AI in optimisation
+
+AI helped improve performance and UX:
+- It pointed out missing form labels and a missing `favicon`, which lifted the
+  Lighthouse **Accessibility and Best Practices scores to 100**.
+- It suggested capping long lists with a scroll and folding empty sections, which
+  keeps the page fast and clear.
+
+### 7.4 Reflection on AI and the workflow
+
+AI made the build faster, but the value came from **using it as a reviewer, not
+as an author**. I decided what the tool should do, checked every change in the
+browser, and tested the result. AI was best at spotting patterns (repeated code,
+missing labels) and at explaining the fixes, which helped me understand the code
+better. The final decisions, the design and the testing were mine.
+
+---
+
+## 8. Credits
 
 - **Author:** Sylwester — concept, UX documentation and build.
 - **Built with:** plain HTML, CSS and JavaScript (no framework).
@@ -367,7 +415,7 @@ No external libraries, so it loads fast.
 
 ---
 
-## 8. Deployment
+## 9. Deployment
 
 The app is a set of static files, so it runs anywhere:
 

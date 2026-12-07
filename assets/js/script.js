@@ -526,7 +526,7 @@ function buildDetailsBlock(entry) {
     event.preventDefault();
     const name = nameInput.value.trim();
     const price = parseFloat(priceInput.value);
-    if (name === "" || !(price > 0)) {
+    if (name === "" || price <= 0) {
       return;
     }
     shoppingEntries.push({
@@ -582,9 +582,12 @@ function updateTotals() {
     const details = shoppingEntries.filter(function (s) {
       return s.category === entry.name;
     });
-    const value = details.length > 0
-      ? details.reduce(function (sum, s) { return sum + s.price; }, 0)
-      : toMonthly(entry.amount, entry.period);
+    let value;
+    if (details.length > 0) {
+      value = details.reduce(function (sum, s) { return sum + s.price; }, 0);
+    } else {
+      value = toMonthly(entry.amount, entry.period);
+    }
 
     if (entry.type === "income") {
       income += value;
@@ -693,38 +696,6 @@ document.getElementById("alert-modal").addEventListener("click", function (event
     this.hidden = true;
   }
 });
-
-// Fill the category dropdown in the spending-details form.
-// Wypelnia liste kategorii w formularzu szczegolow wydatkow.
-// (category dropdown removed - details are added inside each category)
-// (lista kategorii usunieta - szczegoly dodaje sie wewnatrz kazdej kategorii)
-function renderCategoryOptions() {
-  const select = document.getElementById("shopping-category");
-  if (!select) {
-    return;
-  }
-  const previous = select.value;
-  select.innerHTML = "";
-
-  // Every spending line's name becomes a category.
-  // Nazwa kazdej pozycji wydatkow staje sie kategoria.
-  const categories = budgetEntries
-    .filter(function (e) { return e.type === "spending"; })
-    .map(function (e) { return e.name; });
-
-  categories.forEach(function (name) {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name;
-    select.appendChild(option);
-  });
-
-  // Keep the old choice if it still exists.
-  // Zachowuje poprzedni wybor, jesli nadal istnieje.
-  if (categories.includes(previous)) {
-    select.value = previous;
-  }
-}
 
 // Draw the important dates list.
 // Rysuje liste waznych dat.
@@ -954,7 +925,7 @@ function loadAll() {
   // Upgrade old data or start fresh, always with three categories.
   // Aktualizuje stare dane lub zaczyna od nowa, zawsze z trzema kategoriami.
   if (Object.keys(budgets).length === 0) {
-    budgets["Home"] = emptyBudget();
+    budgets.Home = emptyBudget();
   }
   // Make sure every budget has all three category sets.
   // Upewnia sie, ze kazdy budzet ma wszystkie trzy zestawy kategorii.
@@ -1020,7 +991,7 @@ document.getElementById("budget-form").addEventListener("submit", function (even
 
   // Amount must be above zero; otherwise we do nothing.
   // Kwota musi byc wieksza od zera; inaczej nic nie robimy.
-  if (name === "" || !(amount > 0)) {
+  if (name === "" || amount <= 0) {
     return;
   }
 
@@ -1044,7 +1015,7 @@ document.getElementById("investments-form").addEventListener("submit", function 
   const value = parseFloat(document.getElementById("investment-value").value);
   const date = document.getElementById("investment-date").value;
 
-  if (name === "" || !(paid >= 0) || !(value >= 0)) {
+  if (name === "" || paid < 0 || value < 0) {
     return;
   }
 
