@@ -117,13 +117,17 @@
         <span class="panel-arrow">▸</span>
       </button>
       <form class="entry-form" id="budget-form">
+        <label class="visually-hidden" for="budget-name" data-i18n="labelName">Name</label>
         <input type="text" id="budget-name" class="field" placeholder="Name (e.g. Rent)" data-i18n-placeholder="namePlaceholderRent" required>
+        <label class="visually-hidden" for="budget-amount" data-i18n="labelAmount">Amount</label>
         <input type="number" id="budget-amount" class="field" placeholder="Amount" data-i18n-placeholder="amountPlaceholder" min="0.01" step="0.01" required>
+        <label class="visually-hidden" for="budget-period" data-i18n="labelPeriod">Period</label>
         <select id="budget-period" class="field">
           <option value="week" data-i18n="periodWeek">Week</option>
           <option value="month" selected data-i18n="periodMonth">Month</option>
           <option value="year" data-i18n="periodYear">Year</option>
         </select>
+        <label class="visually-hidden" for="budget-type" data-i18n="labelType">Type</label>
         <select id="budget-type" class="field">
           <option value="income" data-i18n="typeIncome">Income</option>
           <option value="spending" data-i18n="typeSpending">Spending</option>
@@ -209,9 +213,13 @@
       <ul class="entry-list" id="investments-list"></ul>
 
       <form class="entry-form" id="investments-form">
+        <label class="visually-hidden" for="investment-name" data-i18n="labelName">Name</label>
         <input type="text" id="investment-name" class="field" placeholder="Name (e.g. Cash ISA)" data-i18n-placeholder="investmentPlaceholder" required>
+        <label class="visually-hidden" for="investment-paid" data-i18n="labelPaid">Paid in</label>
         <input type="number" id="investment-paid" class="field" placeholder="Paid in" data-i18n-placeholder="paidPlaceholder" min="0" step="0.01" required>
+        <label class="visually-hidden" for="investment-value" data-i18n="labelValue">Current value</label>
         <input type="number" id="investment-value" class="field" placeholder="Current value" data-i18n-placeholder="valuePlaceholder" min="0" step="0.01" required>
+        <label class="visually-hidden" for="investment-date" data-i18n="labelDate">Date</label>
         <input type="date" id="investment-date" class="field" required>
         <button type="submit" class="btn btn-primary" data-i18n="btnAddInvestment">Add investment</button>
       </form>
@@ -234,7 +242,9 @@
         <div class="side-body" id="dates-body">
           <ul class="note-list" id="dates-list"></ul>
           <form class="entry-form entry-form-tight" id="dates-form">
+            <label class="visually-hidden" for="date-text" data-i18n="labelWhat">What</label>
             <input type="text" id="date-text" class="field" placeholder="What (e.g. Mum's birthday)" data-i18n-placeholder="dateWhat" required>
+            <label class="visually-hidden" for="date-when" data-i18n="labelDate">Date</label>
             <input type="date" id="date-when" class="field" required>
             <button type="submit" class="btn btn-primary btn-small" data-i18n="btnAddDate">Add date</button>
           </form>
@@ -252,6 +262,7 @@
         <div class="side-body" id="notes-body">
           <ul class="note-list" id="notes-list"></ul>
           <form class="entry-form entry-form-tight" id="notes-form">
+            <label class="visually-hidden" for="note-text" data-i18n="labelNote">Note</label>
             <input type="text" id="note-text" class="field" placeholder="Write a note..." data-i18n-placeholder="notePlaceholder" required>
             <button type="submit" class="btn btn-primary btn-small" data-i18n="btnAddNote">Add note</button>
           </form>
