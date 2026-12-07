@@ -17,6 +17,10 @@
   <meta name="description" content="Budget Planner - track your personal, business and savings budget in one place.">
   <title>Budget Planner</title>
 
+  <!-- Favicon: a small pound sign on the brand green.
+       Favicon: maly znak funta na firmowej zieleni. -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
   <!-- Our stylesheet. Everything visual lives here.
        Nasz arkusz stylow. Caly wyglad znajduje sie tutaj. -->
   <link rel="stylesheet" href="assets/css/style.css">
@@ -38,7 +42,7 @@
     <div class="budget-name-wrap">
       <span class="budget-name-label" data-i18n="budgetNameLabel">Budget name</span>
       <!-- Dropdown of saved names. Opcja rozwijana z zapisanymi nazwami. -->
-      <select id="budget-name-field" class="budget-name-field"></select>
+      <select id="budget-name-field" class="budget-name-field" aria-label="Budget name"></select>
       <button type="button" id="new-budget-btn" class="btn btn-small" data-i18n="btnNewBudget">+ New</button>
       <button type="button" id="delete-budget-btn" class="btn btn-small btn-danger" data-i18n="btnDeleteBudget">Delete</button>
     </div>
