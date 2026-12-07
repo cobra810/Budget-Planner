@@ -7,6 +7,8 @@ set a monthly limit, get alerts, and keep important dates and notes.
 Built with plain HTML, CSS and JavaScript. No framework, no build step, no
 server. Data stays in the browser (localStorage).
 
+**Live site:** https://cobra810.github.io/Budget-Planner/
+
 ![Budget Planner screenshot](wireframes/desktop.png)
 
 ---
@@ -305,6 +307,13 @@ To validate the code, use the W3C validators:
 - **AI support:** built with the help of an AI coding assistant for scaffolding
   and review, under the author's direction and testing.
 - **Docs and code:** by the author.
+
+### Validation and speed
+
+- HTML — W3C validator: **0 errors, 0 warnings**.
+- CSS — W3C (Jigsaw) validator: **0 errors, 0 warnings**.
+- Page load: about **0.06 s** total, HTML about 16 KB, CSS about 22 KB,
+  JS about 45 KB. No external libraries, so it loads fast.
 
 ---
 
