@@ -259,11 +259,48 @@ Checked by hand and in the browser console:
 
 ### HTML validation (W3C Nu Html Checker)
 
+Link: https://validator.w3.org/nu/?doc=https://cobra810.github.io/Budget-Planner/
+
 Result: **0 errors, 0 warnings**.
 
 ### CSS validation (W3C Jigsaw)
 
+Link: https://jigsaw.w3.org/css-validator/validator?uri=https://cobra810.github.io/Budget-Planner/assets/css/style.css
+
 Result: **0 errors, 0 warnings**.
+
+![Validation summary](docs/screenshots/validation.png)
+
+### Lighthouse (Google)
+
+Measured on the live site.
+
+| Mode | Performance | Accessibility | Best Practices | SEO |
+| --- | --- | --- | --- | --- |
+| Mobile | 100 | 100 | 100 | 100 |
+| Desktop | 100 | 100 | 100 | 100 |
+
+![Lighthouse report](docs/screenshots/lighthouse-mobile.png)
+
+### Bugs and errors we fixed
+
+The first Lighthouse run was not perfect. We fixed the problems it found:
+
+1. **Form fields had no labels.** The fields used a placeholder only, so a
+   screen reader could not tell what a field was for. Fixed by adding a real
+   `<label>` for every field (shown only to screen readers). Accessibility
+   went from 93 to 100.
+2. **The budget-name dropdown had no label.** Added an `aria-label`, so the
+   list of budgets is announced too.
+3. **No favicon.** The browser asked for `favicon.ico` and got a 404, which
+   logged a console error. Added a small SVG favicon, so the console is clean
+   and Best Practices went to 100.
+4. **HTML validity.** Fixed comment double-hyphens and gave every section a
+   heading, so the W3C checker shows 0 errors.
+5. **Layout on the phone.** Sections folded into bars and lists were capped
+   with a scroll, so long lists no longer push the page around.
+
+After these fixes both mobile and desktop score 100 in all four categories.
 
 ### Speed
 
