@@ -280,7 +280,9 @@ Measured on the live site.
 | Mobile | 100 | 100 | 100 | 100 |
 | Desktop | 100 | 100 | 100 | 100 |
 
-![Lighthouse report](docs/screenshots/lighthouse-mobile.png)
+| Mobile | Desktop |
+| --- | --- |
+| <img src="docs/screenshots/lighthouse-mobile.png" width="260"> | <img src="docs/screenshots/lighthouse-desktop.png" width="260"> |
 
 ### Bugs and errors we fixed
 
