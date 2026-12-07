@@ -9,7 +9,7 @@ server. Data stays in the browser (localStorage).
 
 **Live site:** https://cobra810.github.io/Budget-Planner/
 
-![Budget Planner screenshot](wireframes/desktop.png)
+![Budget Planner — multi-device mockup](docs/mockup.png)
 
 ---
 
@@ -19,13 +19,13 @@ server. Data stays in the browser (localStorage).
    - [1.1 Strategy](#11-strategy)
    - [1.2 Scope](#12-scope)
    - [1.3 Structure](#13-structure)
-   - [1.4 Skeleton](#14-skeleton)
+   - [1.4 Skeleton & Wireframes](#14-skeleton--wireframes)
    - [1.5 Interface](#15-interface)
-2. [How to use](#2-how-to-use)
-3. [Design principles](#3-design-principles)
-4. [Features](#4-features)
-5. [Accessibility](#5-accessibility)
-6. [Testing](#6-testing)
+2. [Screenshots](#2-screenshots)
+3. [Testing & Validation](#3-testing--validation)
+4. [How to use](#4-how-to-use)
+5. [Features](#5-features)
+6. [Accessibility](#6-accessibility)
 7. [Credits](#7-credits)
 8. [Deployment](#8-deployment)
 
@@ -191,17 +191,26 @@ A single page in version 1: `index.html`.
 On a wide screen the budget sits left and dates/notes sit right. On a phone
 the sections become collapsible bars, with dates and notes at the top.
 
-### 1.4 Skeleton
+### 1.4 Skeleton & Wireframes
 
-Wireframes: mobile and desktop, in the `wireframes/` folder.
+The wireframe keeps the same skeleton on every screen: header, then main,
+then footer. Only the main changes.
 
-- Header with name, language, theme, categories.
-- Budget section (Income and Spending lists, form, Result).
-- Investments section (list + form).
+| Screen | Wireframe |
+| --- | --- |
+| Desktop | <img src="docs/wireframes/desktop.png" width="420"> |
+| Tablet | <img src="docs/wireframes/tablet.png" width="300"> |
+| Mobile | <img src="docs/wireframes/mobile.png" width="150"> |
+
+The blocks in the main area:
+- Header with name, language, theme, categories and work mode.
+- Budget: a form, Income and Spending lists, and a Result block.
 - Important dates and Notes (two lists).
-- One column on mobile (collapsible bars), two columns on desktop.
+- Two columns on desktop and tablet; one column with folding bars on mobile.
 
 ### 1.5 Interface
+
+![Colour palette](docs/palette.png)
 
 **Palette (natural green):**
 - Background: `#EFF4EF`
@@ -225,7 +234,45 @@ Wireframes: mobile and desktop, in the `wireframes/` folder.
 
 ---
 
-## 2. How to use
+## 2. Screenshots
+
+Live site: https://cobra810.github.io/Budget-Planner/
+
+| Desktop | Tablet | Mobile |
+| --- | --- | --- |
+| <img src="docs/screenshots/desktop.png" width="360"> | <img src="docs/screenshots/tablet.png" width="230"> | <img src="docs/screenshots/mobile.png" width="130"> |
+
+---
+
+## 3. Testing & Validation
+
+Checked by hand and in the browser console:
+
+- Add / delete income and spending; totals and balance update.
+- Period conversion: 100 a week becomes about 433.33 a month.
+- Details replace the category amount (no double counting).
+- Personal / Business / Investments keep separate data.
+- Limit popup: yellow near the limit, red over it, OK closes it.
+- Date reminder popup for a date within 3 days.
+- Language switch and theme switch.
+- Data survives a page refresh (localStorage).
+
+### HTML validation (W3C Nu Html Checker)
+
+Result: **0 errors, 0 warnings**.
+
+### CSS validation (W3C Jigsaw)
+
+Result: **0 errors, 0 warnings**.
+
+### Speed
+
+Page load about **0.06 s**. HTML about 16 KB, CSS about 22 KB, JS about 45 KB.
+No external libraries, so it loads fast.
+
+---
+
+## 4. How to use
 
 1. **Pick a category** at the top: Personal, Business or Investments. Each one
    keeps its own data — nothing mixes.
@@ -246,16 +293,7 @@ Wireframes: mobile and desktop, in the `wireframes/` folder.
 
 ---
 
-## 3. Design principles
-
-- One engine, several views: the same maths runs for every category.
-- Natural, calm colours — no neon.
-- Everything folds away, so the screen stays tidy.
-- Plain HTML, CSS and JS — easy to read and explain.
-
----
-
-## 4. Features
+## 5. Features
 
 - Budget with income and spending, per period (week / month / year).
 - Spending details inside a category (no double counting).
@@ -270,33 +308,13 @@ Wireframes: mobile and desktop, in the `wireframes/` folder.
 
 ---
 
-## 5. Accessibility
+## 6. Accessibility
 
 - Semantic HTML (`header`, `nav`, `main`, `section`, `aside`, `footer`).
 - Clear labels and placeholders on every field.
 - Keyboard-friendly buttons with a visible focus outline.
 - Colour is never the only signal: alerts also carry words and an icon.
 - High contrast between text and background in both themes.
-
----
-
-## 6. Testing
-
-Checked by hand and in the browser console:
-
-- Add / delete income and spending; totals and balance update.
-- Period conversion: 100 a week becomes about 433.33 a month.
-- Details replace the category amount (no double counting).
-- Personal / Business / Investments keep separate data.
-- Limit popup: yellow near the limit, red over it, OK closes it.
-- Date reminder popup for a date within 3 days.
-- Language switch and theme switch.
-- Data survives a page refresh (localStorage).
-
-To validate the code, use the W3C validators:
-- HTML: https://validator.w3.org/
-- CSS: https://jigsaw.w3.org/css-validator/
-- JS: a linter such as ESLint.
 
 ---
 
@@ -307,13 +325,6 @@ To validate the code, use the W3C validators:
 - **AI support:** built with the help of an AI coding assistant for scaffolding
   and review, under the author's direction and testing.
 - **Docs and code:** by the author.
-
-### Validation and speed
-
-- HTML — W3C validator: **0 errors, 0 warnings**.
-- CSS — W3C (Jigsaw) validator: **0 errors, 0 warnings**.
-- Page load: about **0.06 s** total, HTML about 16 KB, CSS about 22 KB,
-  JS about 45 KB. No external libraries, so it loads fast.
 
 ---
 
