@@ -93,15 +93,17 @@
     <!-- Each section is tagged with a mode. Only the active mode is shown.
          Kazda sekcja ma znacznik trybu. Pokazywany jest tylko aktywny tryb. -->
 
-    <!-- ---------- SECTION 1: BUDGET (Personal and Business) ---------- -->
+    <!-- SECTION 1: BUDGET (Personal and Business) -->
     <!-- The user adds income and spending lines with an amount and a period.
          Uzytkownik dodaje pozycje przychodow i wydatkow z kwota i okresem. -->
     <section class="panel collapsible" id="budget-panel" data-section="personal business">
-      <button type="button" class="panel-toggle" data-toggle="budget-body">
-        <span data-i18n="budgetTitle">Budget</span>
-        <span class="toggle-hint" data-i18n="budgetShortHint">income and spending</span>
-        <span class="panel-arrow">▸</span>
-      </button>
+      <h2 class="panel-heading">
+        <button type="button" class="panel-toggle" data-toggle="budget-body">
+          <span data-i18n="budgetTitle">Budget</span>
+          <span class="toggle-hint" data-i18n="budgetShortHint">income and spending</span>
+          <span class="panel-arrow">▸</span>
+        </button>
+      </h2>
 
       <div class="panel-body" id="budget-body">
 
@@ -152,7 +154,7 @@
         <ul class="entry-list" id="spending-list"></ul>
       </div>
 
-    <!-- ---------- RESULT (belongs to Budget) ---------- -->
+    <!-- RESULT (belongs to Budget) -->
     <!-- Summary: totals and the overspend warning. It belongs to the budget,
          so it sits inside this panel, not as a separate section.
          Podsumowanie: sumy i ostrzezenie. Nalezy do budzetu,
@@ -197,7 +199,7 @@
       </div><!-- /.panel-body -->
     </section><!-- /#budget-panel -->
 
-    <!-- ---------- INVESTMENTS (own category) ---------- -->
+    <!-- INVESTMENTS (own category) -->
     <!-- Savings and investments: paid in vs current value shows profit or loss.
          Oszczednosci i inwestycje: wplacone vs wartosc teraz daje zysk lub strate. -->
     <section class="panel" id="investments-panel" data-section="investments">
@@ -217,16 +219,18 @@
 
     </div><!-- /.app-col-main -->
 
-    <!-- ---------- RIGHT COLUMN: IMPORTANT DATES AND NOTES ---------- -->
+    <!-- RIGHT COLUMN: IMPORTANT DATES AND NOTES -->
     <!-- Two lists: key dates and free notes. Each folds on a phone.
          Dwie listy: wazne daty i dowolne notatki. Kazda sklada sie na telefonie. -->
     <aside class="app-col-side">
       <section class="panel side-panel" id="dates-panel">
-        <button type="button" class="side-toggle" data-toggle="dates-body">
-          <span data-i18n="datesTitle">Important dates</span>
-          <span class="toggle-hint" data-i18n="datesHint">dates to remember</span>
-          <span class="side-arrow">▸</span>
-        </button>
+        <h2 class="panel-heading">
+          <button type="button" class="side-toggle" data-toggle="dates-body">
+            <span data-i18n="datesTitle">Important dates</span>
+            <span class="toggle-hint" data-i18n="datesHint">dates to remember</span>
+            <span class="side-arrow">▸</span>
+          </button>
+        </h2>
         <div class="side-body" id="dates-body">
           <ul class="note-list" id="dates-list"></ul>
           <form class="entry-form entry-form-tight" id="dates-form">
@@ -238,11 +242,13 @@
       </section>
 
       <section class="panel side-panel" id="notes-panel">
-        <button type="button" class="side-toggle" data-toggle="notes-body">
-          <span data-i18n="notesTitle">Notes</span>
-          <span class="toggle-hint" data-i18n="notesHint">quick notes</span>
-          <span class="side-arrow">▸</span>
-        </button>
+        <h2 class="panel-heading">
+          <button type="button" class="side-toggle" data-toggle="notes-body">
+            <span data-i18n="notesTitle">Notes</span>
+            <span class="toggle-hint" data-i18n="notesHint">quick notes</span>
+            <span class="side-arrow">▸</span>
+          </button>
+        </h2>
         <div class="side-body" id="notes-body">
           <ul class="note-list" id="notes-list"></ul>
           <form class="entry-form entry-form-tight" id="notes-form">

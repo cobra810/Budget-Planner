@@ -1123,3 +1123,11 @@ body {
 .note-row.date-passed .note-text {
   color: #A6432E;
 }
+
+/* Headings that wrap a fold button keep the button's own look.
+   Naglowki owijajace przycisk skladania zachowuja jego wyglad. */
+.panel-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
