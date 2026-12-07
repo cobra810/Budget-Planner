@@ -1,0 +1,12 @@
+# Python helper files / pliki pomocnicze Pythona
+__pycache__/
+*.pyc
+
+# Editor and OS files / pliki edytora i systemu
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local data / dane lokalne
+*.log

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<!--
+  Budget Planner - personal and business budgeting tool.
+  Budget Planner - narzedzie do kontroli budzetu (prywatnego i firmowego).
+
+  Structure of the page / Struktura strony:
+    header  -> title and category switch / tytul i wybor kategorii
+    main    -> the four sections / cztery sekcje
+    footer  -> legal note and language link / nota prawna i link jezykowy
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport meta makes the layout work on phones too.
+       Meta viewport sprawia, ze uklad dziala takze na telefonach. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Budget Planner - track your personal, business and savings budget in one place.">
+  <title>Budget Planner</title>
+
+  <!-- Our stylesheet. Everything visual lives here.
+       Nasz arkusz stylow. Caly wyglad znajduje sie tutaj. -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER - app name and the Personal / Business / Investments switch
+       NAGLOWEK - nazwa aplikacji i przelacznik Personal / Business / Investments
+       ============================================================ -->
+  <header class="app-header">
+    <h1 class="app-title">Budget Planner</h1>
+    <p class="app-subtitle" data-i18n="subtitle">Clear control over your money</p>
+
+    <!-- Budget name: the user's own profile name.
+         The user picks a name from the list or adds a new one.
+         Nazwa budzetu: nazwa profilu uzytkownika.
+         Uzytkownik wybiera nazwe z listy albo dodaje nowa. -->
+    <div class="budget-name-wrap">
+      <span class="budget-name-label" data-i18n="budgetNameLabel">Budget name</span>
+      <!-- Dropdown of saved names. Opcja rozwijana z zapisanymi nazwami. -->
+      <select id="budget-name-field" class="budget-name-field"></select>
+      <button type="button" id="new-budget-btn" class="btn btn-small" data-i18n="btnNewBudget">+ New</button>
+      <button type="button" id="delete-budget-btn" class="btn btn-small btn-danger" data-i18n="btnDeleteBudget">Delete</button>
+    </div>
+
+    <!-- Language switch: PL / EN. The whole app follows this choice.
+         Przelacznik jezyka: PL / EN. Cala aplikacja zmienia sie wedlug tego wyboru. -->
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="pl">PL</button>
+      <!-- Opens the help window. Otwiera okno pomocy. -->
+      <button class="lang-btn help-open" id="help-open" data-i18n="helpButton">How to use</button>
+      <!-- Light / dark theme switch. / Przelacznik motywu jasny / ciemny. -->
+      <button class="lang-btn" id="theme-toggle" title="Light / dark">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+
+    <!-- Category switch: the user picks one of three modes.
+         Each mode shows only its own section.
+         Przelacznik kategorii: uzytkownik wybiera jeden z trzech trybow.
+         Kazdy tryb pokazuje tylko swoja sekcje. -->
+    <nav class="category-switch" aria-label="Choose category">
+      <!-- data-mode tells JavaScript which category was clicked.
+           data-mode mowi JavaScriptowi, ktora kategoria zostala kliknieta. -->
+      <button class="category-btn is-active" data-mode="personal" data-i18n="catPersonal">Personal</button>
+      <button class="category-btn" data-mode="business" data-i18n="catBusiness">Business</button>
+      <button class="category-btn" data-mode="investments" data-i18n="catInvestments">Investments</button>
+    </nav>
+
+    <!-- Mode switch: Monitor (just watch) or Enforce (keep a limit).
+         Przelacznik trybu: Monitoruj (tylko obserwuj) lub Pilnuj (trzymaj limit). -->
+    <nav class="mode-switch" aria-label="Choose mode">
+      <button class="mode-btn is-active" data-workmode="monitor" data-i18n="modeMonitor">Monitor</button>
+      <button class="mode-btn" data-workmode="enforce" data-i18n="modeEnforce">Enforce</button>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       MAIN - the four working sections
+       MAIN - cztery sekcje robocze
+       ============================================================ -->
+  <main class="app-main">
+
+    <!-- Two columns on wide screens: main content left, dates/notes right.
+         Dwie kolumny na szerokich ekranach: tresc po lewej, daty/notatki po prawej.
+         On a phone the right column drops below and folds into tabs.
+         Na telefonie prawa kolumna spada na dol i sklada sie w zakladki. -->
+    <div class="app-columns">
+
+    <div class="app-col-main">
+
+    <!-- Each section is tagged with a mode. Only the active mode is shown.
+         Kazda sekcja ma znacznik trybu. Pokazywany jest tylko aktywny tryb. -->
+
+    <!-- ---------- SECTION 1: BUDGET (Personal and Business) ---------- -->
+    <!-- The user adds income and spending lines with an amount and a period.
+         Uzytkownik dodaje pozycje przychodow i wydatkow z kwota i okresem. -->
+    <section class="panel collapsible" id="budget-panel" data-section="personal business">
+      <button type="button" class="panel-toggle" data-toggle="budget-body">
+        <span data-i18n="budgetTitle">Budget</span>
+        <span class="toggle-hint" data-i18n="budgetShortHint">income and spending</span>
+        <span class="panel-arrow">▸</span>
+      </button>
+
+      <div class="panel-body" id="budget-body">
+
+      <!-- Form to add a new entry: name, amount, period, and which list.
+           It folds like the other sections, with a coloured header.
+           Formularz dodawania pozycji: nazwa, kwota, okres i ktora lista.
+           Sklada sie jak inne sekcje, z kolorowym naglowkiem. -->
+      <div class="collapsible-mini" id="add-block">
+      <button type="button" class="mini-toggle mini-toggle-add" data-toggle="budget-body">
+        <span class="list-title" data-i18n="formAddTitle">Add a new entry</span>
+        <span class="panel-arrow">▸</span>
+      </button>
+      <form class="entry-form" id="budget-form">
+        <input type="text" id="budget-name" class="field" placeholder="Name (e.g. Rent)" data-i18n-placeholder="namePlaceholderRent" required>
+        <input type="number" id="budget-amount" class="field" placeholder="Amount" data-i18n-placeholder="amountPlaceholder" min="0.01" step="0.01" required>
+        <select id="budget-period" class="field">
+          <option value="week" data-i18n="periodWeek">Week</option>
+          <option value="month" selected data-i18n="periodMonth">Month</option>
+          <option value="year" data-i18n="periodYear">Year</option>
+        </select>
+        <select id="budget-type" class="field">
+          <option value="income" data-i18n="typeIncome">Income</option>
+          <option value="spending" data-i18n="typeSpending">Spending</option>
+        </select>
+        <button type="submit" class="btn btn-primary" data-i18n="btnAddEntry">Add entry</button>
+      </form>
+      </div><!-- /#add-block -->
+
+      <!-- Income list: rows are added here by JavaScript.
+           It can be folded away, like the other sections.
+           Lista przychodow: wiersze dodaje tutaj JavaScript.
+           Mozna ja zwinac, jak inne sekcje. -->
+      <div class="list-block collapsible-mini" id="income-block">
+        <button type="button" class="mini-toggle" data-toggle="income-body">
+          <span class="list-title list-title-income" data-i18n="incomeTitle">Income</span>
+          <span class="panel-arrow">▸</span>
+        </button>
+        <ul class="entry-list" id="income-list"></ul>
+      </div>
+
+      <!-- Spending list: also foldable.
+           Lista wydatkow: tez skladana. -->
+      <div class="list-block collapsible-mini" id="spending-block">
+        <button type="button" class="mini-toggle" data-toggle="spending-body">
+          <span class="list-title list-title-spending" data-i18n="spendingTitle">Spending</span>
+          <span class="panel-arrow">▸</span>
+        </button>
+        <ul class="entry-list" id="spending-list"></ul>
+      </div>
+
+    <!-- ---------- RESULT (belongs to Budget) ---------- -->
+    <!-- Summary: totals and the overspend warning. It belongs to the budget,
+         so it sits inside this panel, not as a separate section.
+         Podsumowanie: sumy i ostrzezenie. Nalezy do budzetu,
+         wiec jest w tym panelu, a nie jako osobna sekcja. -->
+    <div id="result-panel" class="collapsible-mini">
+      <button type="button" class="mini-toggle" data-toggle="result-body">
+        <span class="result-title" data-i18n="resultTitle">Result</span>
+        <span class="panel-arrow">▸</span>
+      </button>
+
+      <div class="result-body">
+      <div class="result-row">
+        <span class="result-label" data-i18n="totalIncome">Total income</span>
+        <span class="result-value" id="total-income">£0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label" data-i18n="totalSpending">Total spending</span>
+        <span class="result-value" id="total-spending">£0.00</span>
+      </div>
+      <div class="result-row result-row-balance">
+        <span class="result-label" data-i18n="balanceLabel">Balance</span>
+        <span class="result-value" id="balance">£0.00</span>
+      </div>
+
+      <!-- Warning is hidden by default; JavaScript shows it when spending > income.
+           Ostrzezenie jest domyslnie ukryte; JavaScript pokazuje je gdy wydatki > przychody. -->
+      <p class="warning" id="warning" data-i18n="warningText" hidden>Spending is higher than income this period.</p>
+
+      <!-- Limit controls. Show only in Enforce mode.
+           Sterowanie limitem. Widoczne tylko w trybie Pilnuj. -->
+      <div class="limit-block">
+        <label class="limit-row">
+          <span data-i18n="limitLabel">Monthly spending limit</span>
+          <input type="number" id="limit-input" class="field" min="0" step="0.01" placeholder="0.00">
+        </label>
+        <p class="alert alert-near" id="alert-near" data-i18n="alertNear" hidden>Careful: you are close to your limit.</p>
+        <p class="alert alert-over" id="alert-over" data-i18n="alertOver" hidden>You have gone over your limit.</p>
+      </div>
+      </div><!-- /.result-body -->
+    </div><!-- /#result-panel -->
+
+      </div><!-- /.panel-body -->
+    </section><!-- /#budget-panel -->
+
+    <!-- ---------- INVESTMENTS (own category) ---------- -->
+    <!-- Savings and investments: paid in vs current value shows profit or loss.
+         Oszczednosci i inwestycje: wplacone vs wartosc teraz daje zysk lub strate. -->
+    <section class="panel" id="investments-panel" data-section="investments">
+      <h2 class="panel-title" data-i18n="investmentsTitle">Investments</h2>
+      <p class="panel-hint" data-i18n="investmentsHint">Savings, ISA and other assets. Current value is entered by hand.</p>
+
+      <ul class="entry-list" id="investments-list"></ul>
+
+      <form class="entry-form" id="investments-form">
+        <input type="text" id="investment-name" class="field" placeholder="Name (e.g. Cash ISA)" data-i18n-placeholder="investmentPlaceholder" required>
+        <input type="number" id="investment-paid" class="field" placeholder="Paid in" data-i18n-placeholder="paidPlaceholder" min="0" step="0.01" required>
+        <input type="number" id="investment-value" class="field" placeholder="Current value" data-i18n-placeholder="valuePlaceholder" min="0" step="0.01" required>
+        <input type="date" id="investment-date" class="field" required>
+        <button type="submit" class="btn btn-primary" data-i18n="btnAddInvestment">Add investment</button>
+      </form>
+    </section>
+
+    </div><!-- /.app-col-main -->
+
+    <!-- ---------- RIGHT COLUMN: IMPORTANT DATES AND NOTES ---------- -->
+    <!-- Two lists: key dates and free notes. Each folds on a phone.
+         Dwie listy: wazne daty i dowolne notatki. Kazda sklada sie na telefonie. -->
+    <aside class="app-col-side">
+      <section class="panel side-panel" id="dates-panel">
+        <button type="button" class="side-toggle" data-toggle="dates-body">
+          <span data-i18n="datesTitle">Important dates</span>
+          <span class="toggle-hint" data-i18n="datesHint">dates to remember</span>
+          <span class="side-arrow">▸</span>
+        </button>
+        <div class="side-body" id="dates-body">
+          <ul class="note-list" id="dates-list"></ul>
+          <form class="entry-form entry-form-tight" id="dates-form">
+            <input type="text" id="date-text" class="field" placeholder="What (e.g. Mum's birthday)" data-i18n-placeholder="dateWhat" required>
+            <input type="date" id="date-when" class="field" required>
+            <button type="submit" class="btn btn-primary btn-small" data-i18n="btnAddDate">Add date</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel side-panel" id="notes-panel">
+        <button type="button" class="side-toggle" data-toggle="notes-body">
+          <span data-i18n="notesTitle">Notes</span>
+          <span class="toggle-hint" data-i18n="notesHint">quick notes</span>
+          <span class="side-arrow">▸</span>
+        </button>
+        <div class="side-body" id="notes-body">
+          <ul class="note-list" id="notes-list"></ul>
+          <form class="entry-form entry-form-tight" id="notes-form">
+            <input type="text" id="note-text" class="field" placeholder="Write a note..." data-i18n-placeholder="notePlaceholder" required>
+            <button type="submit" class="btn btn-primary btn-small" data-i18n="btnAddNote">Add note</button>
+          </form>
+        </div>
+      </section>
+    </aside>
+
+    </div><!-- /.app-columns -->
+
+  </main>
+
+  <!-- ============================================================
+       HELP WINDOW (hidden until the button is clicked)
+       OKNO POMOCY (ukryte, dopoki nie kliknie sie przycisku)
+       ============================================================ -->
+  <div class="modal" id="help-modal" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="help-close" aria-label="Close">×</button>
+      <h2 class="modal-title" data-i18n="helpTitle">How to use</h2>
+      <ol class="help-list">
+        <li data-i18n="helpStep1">Pick a category: Personal, Business or Investments.</li>
+        <li data-i18n="helpStep2">Add your income and spending with an amount and a period. Add shopping and investments too.</li>
+        <li data-i18n="helpStep3">Look at Result to see totals, your balance and a warning if you overspend.</li>
+        <li data-i18n="helpStep4">Tip: keep several budgets. Click + New and name one (Home, Child, Holiday).</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ALERT WINDOW (a warning popup)
+       OKNO ALERTU (wyskakujace ostrzezenie)
+       ============================================================ -->
+  <div class="modal" id="alert-modal" hidden>
+    <div class="modal-box modal-box-alert" id="alert-box">
+      <div class="alert-icon" id="alert-icon">!</div>
+      <h2 class="modal-title" id="alert-title">Alert</h2>
+      <p class="modal-text" id="alert-message"></p>
+      <button class="btn btn-primary" id="alert-ok">OK</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FOOTER - legal note
+       STOPKA - nota prawna
+       ============================================================ -->
+  <footer class="app-footer">
+    <p>Budget Planner &middot; Data stays in your browser. No account, no server.</p>
+  </footer>
+
+  <!-- Our script. It reads the forms and does the maths.
+       Nasz skrypt. Czyta formularze i wykonuje obliczenia. -->
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

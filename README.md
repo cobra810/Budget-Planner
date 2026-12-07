@@ -1,0 +1,318 @@
+# Budget Planner
+
+A browser tool for everyday money decisions. Keep a personal, business and
+savings budget in one place: add income and spending, record spending details,
+set a monthly limit, get alerts, and keep important dates and notes.
+
+Built with plain HTML, CSS and JavaScript. No framework, no build step, no
+server. Data stays in the browser (localStorage).
+
+![Budget Planner screenshot](wireframes/desktop.png)
+
+---
+
+## Contents
+
+1. [User Experience](#1-user-experience)
+   - [1.1 Strategy](#11-strategy)
+   - [1.2 Scope](#12-scope)
+   - [1.3 Structure](#13-structure)
+   - [1.4 Skeleton](#14-skeleton)
+   - [1.5 Interface](#15-interface)
+2. [How to use](#2-how-to-use)
+3. [Design principles](#3-design-principles)
+4. [Features](#4-features)
+5. [Accessibility](#5-accessibility)
+6. [Testing](#6-testing)
+7. [Credits](#7-credits)
+8. [Deployment](#8-deployment)
+
+---
+
+## 1. User Experience
+
+The UX follows the five layers of Garrett: Strategy, Scope, Structure,
+Skeleton and Interface.
+
+### 1.1 Strategy
+
+#### Project Goals
+
+Budget Planner is a simple browser tool for controlling your money — personal,
+business and savings. The user picks a category (Personal, Business or
+Investments), takes items from a ready-made list or adds their own, enters
+amounts with a period (week / month / year), and the tool instantly shows
+totals, profit or loss, and warns when spending is higher than income. The goal
+is fast, clear control over money with no account and no complicated apps.
+
+#### User Goals
+
+**Hot (urgent, now):**
+- I want to check in a minute whether I am in the black this month.
+- I want to quickly enter an expense and see what is left.
+- I want to know I have gone over budget before I spend more.
+
+**Cold (planned, long term):**
+- I want to keep a budget month after month for years.
+- I want to see my savings and ISA grow.
+- I want to understand what I really spend money on.
+- I want my data safe locally and to be able to make a backup (export).
+- I want to keep several separate budgets at once and name them my way — e.g.
+  "Home" for the whole household, "Child" for a child's spending, "Holiday"
+  for a trip. Each budget keeps its own data so I do not mix categories.
+
+#### Business Goals
+
+**Goal 1 — school / educational (bootcamp project)**
+
+Budget Planner is a portfolio project that shows I can build a working app from
+UX to finished code. I use it to practise HTML, CSS and JS on a real task. The
+second side of this goal is education: to show the user that budgeting is
+important and easy — the app should make things clear, not scary.
+
+In this version we **collect no user data at all**. The data (who spends what)
+stays only with the user, in their browser (localStorage). Neither we nor any
+server can see it. Because of that we are not responsible for sensitive
+financial data and take on no legal duties around processing it.
+
+The app is published in a **repository on GitHub**. Whatever the final host,
+the rule stays the same: the host serves **only the app code**, and the user's
+data is saved only in their browser (localStorage). The data does not disappear
+on refresh and can be used locally, while we have no access to it.
+
+**Goal 2 — business (future)**
+
+In time Budget Planner becomes a product: a free version, then a paid monthly
+subscription. That model would need data collection **with clear user consent**,
+anonymously, under UK GDPR, the Data Protection Act 2018, and ICO registration.
+This goal is **on paper only** for now — nothing is collected in version 1.
+
+#### Paper Only
+
+Things we plan but consciously do not do now — they stay on paper only:
+- Data collection and subscription (Goal 2).
+- The Business version with full UK categories (National Insurance, VAT).
+- Login and data across several devices.
+- Email and SMS alerts — need a server and user consent.
+- Market prices for shares and ETFs — need an external API and a backend.
+- Automatic entry and linking with outside calendars.
+- A mobile app.
+
+#### Sales Window and the Course
+
+The project is made as part of a Full Stack bootcamp. Version 1 is free and
+serves learning and portfolio. Sales come only after the free version, once we
+have users and know that people like the tool.
+
+#### Private Readers (B2C) and Companies (B2B)
+
+- **B2C (private people):** the main audience for version 1. They keep a home
+  budget, shopping and savings, and pick Personal or Investments.
+- **B2B (companies):** a future audience. A company budget with UK categories
+  and several users. They pick Business. For now outside version 1.
+
+#### Success Metrics
+
+- A user can add the first entry in less than 1 minute from opening the app.
+- A user understands the result (balance) with no instructions.
+- The Trello card is closed on time.
+- The project passes the bootcamp and enters the portfolio.
+
+#### Glossary
+
+- **Budget** — a plan of income and spending for a period.
+- **Income** — money coming in.
+- **Spending** — money going out.
+- **Balance** — income minus spending.
+- **Limit** — the maximum spending before we get an alert.
+- **Category** — a group of spending, e.g. Food; it can have details.
+- **Detail** — a single product inside a category, e.g. Bread.
+- **ISA (UK)** — a UK savings account with a tax benefit.
+- **localStorage** — the browser's storage; data stays on the device.
+
+### 1.2 Scope
+
+Features taken from the Strategy goals. Order: Must / Should / Could /
+Will not have.
+
+**Must have** (source: Project Goals, User Goals hot/cold)
+1. Add income and spending with an amount and a period.
+2. Convert the period to a month so totals are comparable.
+3. Totals, balance and a warning when spending > income.
+4. Add and delete entries.
+5. Save data in the browser (localStorage) so it does not vanish.
+
+**Should have**
+6. Several named budgets (Personal / Business / Investments as a choice).
+7. Spending details inside a category (no double counting).
+8. Spending limit with an alert (near limit / over limit).
+9. Language switch PL / EN.
+10. Help window "How to use".
+
+**Could have**
+11. Ready-made category lists per mode.
+12. Export and import data.
+13. System notification when the limit is passed.
+14. Important dates and notes in each category.
+15. Light / dark theme.
+
+**Will not have for now** (no issues)
+- Data collection, subscription, account, login.
+- Email and SMS alerts (need a server).
+- Market prices (need an API).
+- Calendar integrations (need an API).
+
+**Design principles** (not features):
+- Simplicity and clarity.
+- Natural palette (green), not neon.
+- Bilingual code comments (PL + EN).
+
+### 1.3 Structure
+
+A single page in version 1: `index.html`.
+
+**Navigation (top of the page):**
+- Budget name: list + New / Delete buttons.
+- Language switch: EN / PL.
+- "How to use" button (opens the help window).
+- Light / dark theme switch.
+- Category switch: Personal / Business / Investments.
+- Work mode switch: Monitor / Enforce.
+
+**Order of main blocks (top to bottom):**
+1. **Budget** — income and spending (expandable details), a form to add an
+   entry, a Result block (totals, balance, warning, limit and alerts).
+2. **Investments** — savings, ISA, profit/loss (Investments category only).
+3. **Important dates** — a list of dates with a note.
+4. **Notes** — free notes.
+
+On a wide screen the budget sits left and dates/notes sit right. On a phone
+the sections become collapsible bars, with dates and notes at the top.
+
+### 1.4 Skeleton
+
+Wireframes: mobile and desktop, in the `wireframes/` folder.
+
+- Header with name, language, theme, categories.
+- Budget section (Income and Spending lists, form, Result).
+- Investments section (list + form).
+- Important dates and Notes (two lists).
+- One column on mobile (collapsible bars), two columns on desktop.
+
+### 1.5 Interface
+
+**Palette (natural green):**
+- Background: `#EFF4EF`
+- Cards: `#FFFFFF`
+- Text: `#1E2A24`
+- Accent: deep green `#14503C`
+- Income: green `#2F7A4F`, Spending: brick `#A6432E`
+- Lines: `#E2DACB`
+- Dark theme: background `#1E1C18`, cards `#2A2721`, accent `#8FCBB6`
+
+**Typography:**
+- One font: Georgia (serif) — warm, human. Headings use the same type, larger
+  and bold.
+
+**Buttons:**
+- Main (Add): solid green fill, white text.
+- Small (Delete, + New): white with a border.
+- Section bars: bordered, clickable, fold and unfold.
+
+**Spacing scale:** 8 / 12 / 16 / 22 / 28 px.
+
+---
+
+## 2. How to use
+
+1. **Pick a category** at the top: Personal, Business or Investments. Each one
+   keeps its own data — nothing mixes.
+2. **Name your budget** (top left). Click **+ New** to keep several budgets,
+   e.g. Home, Child, Holiday.
+3. **Add an entry**: open **Budget**, then **Add a new entry**. Type a name and
+   an amount, choose a period (Week / Month / Year) and Income or Spending.
+4. **See details**: click the arrow on a spending or income category to break it
+   into items (e.g. Food → Bread, Milk). Details replace the category amount,
+   so nothing is counted twice.
+5. **Set a limit**: switch Work mode to **Enforce**, open **Result** and type a
+   monthly limit. A yellow popup warns you near the limit; a red one when you
+   go over.
+6. **Important dates and Notes**: on the right, add dates to remember and quick
+   notes. A date within 3 days or in the past is highlighted, and a popup
+   reminds you when the app opens.
+7. **Light / dark**: use the moon/sun button next to EN / PL.
+
+---
+
+## 3. Design principles
+
+- One engine, several views: the same maths runs for every category.
+- Natural, calm colours — no neon.
+- Everything folds away, so the screen stays tidy.
+- Plain HTML, CSS and JS — easy to read and explain.
+
+---
+
+## 4. Features
+
+- Budget with income and spending, per period (week / month / year).
+- Spending details inside a category (no double counting).
+- Investments with profit or loss.
+- Totals, balance and an overspend warning.
+- Monthly limit with popups (near limit / over limit).
+- Several named budgets, each with separate Personal / Business / Investments.
+- Important dates with reminders, and notes.
+- Polish and English interface.
+- Light and dark theme.
+- Everything saved locally in the browser (localStorage).
+
+---
+
+## 5. Accessibility
+
+- Semantic HTML (`header`, `nav`, `main`, `section`, `aside`, `footer`).
+- Clear labels and placeholders on every field.
+- Keyboard-friendly buttons with a visible focus outline.
+- Colour is never the only signal: alerts also carry words and an icon.
+- High contrast between text and background in both themes.
+
+---
+
+## 6. Testing
+
+Checked by hand and in the browser console:
+
+- Add / delete income and spending; totals and balance update.
+- Period conversion: 100 a week becomes about 433.33 a month.
+- Details replace the category amount (no double counting).
+- Personal / Business / Investments keep separate data.
+- Limit popup: yellow near the limit, red over it, OK closes it.
+- Date reminder popup for a date within 3 days.
+- Language switch and theme switch.
+- Data survives a page refresh (localStorage).
+
+To validate the code, use the W3C validators:
+- HTML: https://validator.w3.org/
+- CSS: https://jigsaw.w3.org/css-validator/
+- JS: a linter such as ESLint.
+
+---
+
+## 7. Credits
+
+- **Author:** Sylwester — concept, UX documentation and build.
+- **Built with:** plain HTML, CSS and JavaScript (no framework).
+- **AI support:** built with the help of an AI coding assistant for scaffolding
+  and review, under the author's direction and testing.
+- **Docs and code:** by the author.
+
+---
+
+## 8. Deployment
+
+The app is a set of static files, so it runs anywhere:
+
+- Open `index.html` in a browser, or
+- Serve the folder with a static host (GitHub Pages, Netlify, Cloudflare Pages).
+
+No server, no build step, no database. Data lives in the user's browser.
